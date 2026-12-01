@@ -1,6 +1,7 @@
 {
   "yakovlev-alexey/skills": "*",
   "obra/superpowers": ["writing-skills", "brainstorming"],
+  "anthropics/skills": "doc-coauthoring",
   "slidevjs/slidev": "slidev",
   "toolittlecakes/mermaid-skill": "mermaid",
   "mattpocock/skills": ["grill-me", "grilling"],
