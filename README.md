@@ -83,7 +83,7 @@ Use dotfiles as the source of truth; do not install directly into `~/.codex/skil
 - external/local source: add an entry to `ai/skills.json`;
 - official third-party skill: prefer the upstream project repo that owns the tool, then add `"<owner>/<repo>": "<skill-name>"` to `ai/skills.json`.
 
-`ai/skills.json` installs all public personal skills from the remote skills repository.
+`ai/skills.json` selects which public personal skills to install from the remote skills repository.
 Use `ai/skills` for skills that should live with this dotfiles setup.
 
 For external skills, first verify the exact skill name and path. Good checks:
@@ -97,7 +97,7 @@ Registry examples:
 
 ```json
 {
-  "yakovlev-alexey/skills": "*",
+  "yakovlev-alexey/skills": ["facilitation-planning", "facilitation-review"],
   "owner/repo": "skill-name",
   "owner/monorepo": ["skill-a", "skill-b"],
   "/absolute/local/skills": "local-skill"

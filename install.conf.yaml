@@ -21,6 +21,7 @@
       glob: true
       path: home/*
       prefix: '.'
+    ~/.config/yandex-aisuite/preset.yaml: ai/aisuite/preset.yaml
     ~/.config/starship.toml: config/starship.toml
     ~/.agents/instructions/:
       glob: true

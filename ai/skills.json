@@ -1,22 +1,13 @@
 {
-  "yakovlev-alexey/skills": "*",
-  "obra/superpowers": ["writing-skills", "brainstorming"],
+  "yakovlev-alexey/skills": [
+    "agentlytics-session-analysis",
+    "agentlytics-setup",
+    "facilitation-planning",
+    "facilitation-review",
+    "pppi-status-report"
+  ],
+  "anthropics/skills": "doc-coauthoring",
   "slidevjs/slidev": "slidev",
   "toolittlecakes/mermaid-skill": "mermaid",
-  "mattpocock/skills": ["grill-me", "grilling"],
-  "~/arcadia/ai/artifacts/skills/infra": [
-    "agentic-search",
-    "arcadia-ci",
-    "arcanum-go",
-    "cirp-debug-checks",
-    "debug-tasklet-execution",
-    "tracker-mcp",
-    "ya-make"
-  ],
-  "~/arcadia/ai/artifacts/skills/teams/techplatform/aisuite": "aisuite",
-  "~/arcadia/ai/artifacts/skills/community": "arc-wt",
-  "~/arcadia/ai/artifacts/skills/mcp-skills": [
-    "docs",
-    "sandbox-mcp"
-  ]
+  "mattpocock/skills": ["grill-me", "grilling", "writing-for-agents"]
 }

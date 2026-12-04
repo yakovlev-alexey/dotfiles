@@ -6,8 +6,9 @@ set -euo pipefail
 repo_root=${0:A:h:h}
 dotfiles_skills_root="$repo_root/ai/skills"
 registry_path="$repo_root/ai/skills.json"
-canonical_dir="$HOME/.agents/skills"
-projection_dirs=("$HOME/.codex/skills" "$HOME/.cursor/skills")
+skills_home=${DOTFILES_SKILLS_HOME:-$HOME}
+canonical_dir="$skills_home/.agents/skills"
+projection_dirs=("$skills_home/.codex/skills" "$skills_home/.cursor/skills")
 
 die() {
   print -u2 "$1"
@@ -164,13 +165,53 @@ install_owned_skills "$dotfiles_skills_root"
 
 typeset -A keep
 for name in "${managed[@]}"; do keep[$name]=1; done
-for entry in "$canonical_dir"/*(N); do
-  [[ -n "${keep[${entry:t}]-}" ]] || rm -rf "$entry"
+# Before ownership was recorded, these copies were installed by the old registry.
+ownership_file="$canonical_dir/.dotfiles-managed"
+if [[ -f "$ownership_file" ]]; then
+  previous=("${(@f)$(<"$ownership_file")}")
+else
+  previous=(brainstorming writing-skills web-app-design web-app-project-defaults
+    frontend-slice-architecture react-page-widget-composition frontend-state-and-data
+    backend-slice-architecture fullstack-contracts web-app-testing)
+fi
+
+# Codex loads the shared AISuite directory directly. Retire only old dotfiles
+# projections pointing to it, and leave the actual AISuite skill in place.
+aisuite_manifest="$skills_home/.codex/aisuite_generated_artifacts.json"
+typeset -A from_aisuite
+if [[ -f "$aisuite_manifest" ]]; then
+  aisuite_names=$(jq -r '.skills[]? | select(.path == (".agents/skills/" + .name)) | .name' "$aisuite_manifest")
+  for name in ${(f)aisuite_names}; do
+    from_aisuite[$name]=1
+    [[ -z "${keep[$name]-}" ]] || continue
+    target="$skills_home/.codex/skills/$name"
+    if [[ -L "$target" && "$(readlink "$target")" == "$canonical_dir/$name" ]]; then
+      rm -f "$target"
+    fi
+  done
+fi
+
+for name in "${previous[@]}"; do
+  [[ -n "$name" && "$name" != .* && "$name" != */* ]] || continue
+  [[ -z "${keep[$name]-}" && -z "${from_aisuite[$name]-}" ]] || continue
+  had_projection=false
+  for dir in "${projection_dirs[@]}"; do
+    target="$dir/$name"
+    if [[ -L "$target" && "$(readlink "$target")" == "$canonical_dir/$name" ]]; then
+      had_projection=true
+      rm -f "$target"
+    fi
+  done
+  if [[ -f "$ownership_file" || ( "$had_projection" == true && ! -L "$canonical_dir/$name" ) ]]; then
+    rm -rf "$canonical_dir/$name"
+  fi
 done
 
-for skill in "$canonical_dir"/*(N); do
-  [[ -d "$skill" || -L "$skill" ]] || continue
-  project_skill "$skill"
+for name in "${managed[@]}"; do
+  project_skill "$canonical_dir/$name"
 done
 
+ownership_tmp=$(mktemp "$ownership_file.XXXXXX")
+printf '%s\n' "${managed[@]}" > "$ownership_tmp"
+mv -f "$ownership_tmp" "$ownership_file"
 print "install-skills: synced ${#managed[@]} skills"
