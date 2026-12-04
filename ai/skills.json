@@ -7,7 +7,6 @@
     "pppi-status-report"
   ],
   "anthropics/skills": ["doc-coauthoring", "skill-creator"],
-  "slidevjs/slidev": "slidev",
   "toolittlecakes/mermaid-skill": "mermaid",
   "mattpocock/skills": [
     "grill-me",
