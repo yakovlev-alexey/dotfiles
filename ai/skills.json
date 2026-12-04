@@ -9,5 +9,14 @@
   "anthropics/skills": ["doc-coauthoring", "skill-creator"],
   "slidevjs/slidev": "slidev",
   "toolittlecakes/mermaid-skill": "mermaid",
-  "mattpocock/skills": ["grill-me", "grilling", "writing-for-agents", "diagnosing-bugs", "handoff"]
+  "mattpocock/skills": [
+    "grill-me",
+    "grilling",
+    "writing-for-agents",
+    "diagnosing-bugs",
+    "handoff",
+    "retro",
+    "teach",
+    "domain-modeling"
+  ]
 }
