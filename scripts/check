@@ -11,6 +11,7 @@ while IFS= read -r script; do
   esac
 done < <(find scripts shell home githooks -type f -print; printf '%s\n' install)
 
+bash scripts/tests/check-links.sh
 zsh scripts/tests/install-skills.zsh
 jq empty ai/skills.json
 jq empty ai/plugins/plugins.json
