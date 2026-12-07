@@ -45,6 +45,7 @@ done < <(find "$repo_root/ai/instructions" -maxdepth 1 -type f -name '*.md' | so
 case "$(uname -s)" in
   Darwin)
     check_link "$links_home/Library/Application Support/Cursor/User/settings.json" "config/editor/settings.json"
+    check_link "$links_home/Library/Application Support/Cursor/User/keybindings.json" "config/editor/cursor-keybindings.json"
     check_link "$links_home/Library/Application Support/Code/User/settings.json" "config/editor/settings.json"
     ;;
   Linux)

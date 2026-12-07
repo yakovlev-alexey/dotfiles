@@ -84,6 +84,9 @@ case "$mode" in
     DOTFILES_PROFILE="$profile" ./scripts/install-git-hooks
     ;;
   default)
+    if [[ "$profile" == macos ]]; then
+      brew bundle --file=Brewfile
+    fi
     DOTFILES_PROFILE="$profile" "$dotbot_bin" -d "$repo_root" -c install.conf.yaml
     if [[ -f "profiles/$profile.conf.yaml" ]]; then
       DOTFILES_PROFILE="$profile" "$dotbot_bin" -d "$repo_root" -c "profiles/$profile.conf.yaml"
