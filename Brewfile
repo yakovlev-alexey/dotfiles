@@ -54,7 +54,6 @@ cask "xquartz"
 
 cask "brave-browser"
 cask "codexbar"
-cask "cursor"
 cask "miro"
 cask "obs"
 cask "obsidian"

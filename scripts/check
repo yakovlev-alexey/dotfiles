@@ -29,7 +29,8 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s ai/hooks/policies/guar
 DOTFILES_AGENT_HOOKS_HOME="$(mktemp -d)" ./scripts/install-agent-hooks --check
 hooks_check_home="$(mktemp -d)"
 node scripts/lib/agent-hooks/render-agent-hooks.mjs "$repo_root" install "$hooks_check_home" >/dev/null
-jq -e '.version | type == "number"' "$hooks_check_home/.cursor/hooks.json" >/dev/null
+jq -e '.hooks.PreToolUse | length > 0' "$hooks_check_home/.codex/hooks.json" >/dev/null
+jq -e 'type == "array"' config/editor/keybindings.json >/dev/null
 
 ./scripts/install-editor-extensions --check
 

@@ -10,9 +10,6 @@
       "tracker_mcp"
     ],
     "clients": {
-      "cursor": {
-        "name": "tracker_mcp"
-      },
       "opencode": {
         "name": "tracker"
       },
@@ -32,9 +29,6 @@
       "intrasearch"
     ],
     "clients": {
-      "cursor": {
-        "name": "intrasearch"
-      },
       "opencode": {
         "name": "intrasearch"
       },
@@ -54,9 +48,6 @@
       "devtools"
     ],
     "clients": {
-      "cursor": {
-        "name": "devtools"
-      },
       "opencode": {
         "enabled": false
       },
@@ -76,9 +67,6 @@
       "wiki"
     ],
     "clients": {
-      "cursor": {
-        "name": "wiki"
-      },
       "opencode": {
         "name": "wiki"
       },

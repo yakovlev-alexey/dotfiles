@@ -45,14 +45,6 @@ function localCommand(server) {
 
 const entries = Object.entries(manifest);
 
-const cursorServers = {};
-for (const [name, server] of entries) {
-  if (!enabledFor(server, 'cursor')) continue;
-  cursorServers[clientName(name, server, 'cursor')] = localCommand(server);
-}
-ensureDir(path.join(home, '.cursor'));
-fs.writeFileSync(path.join(home, '.cursor/mcp.json'), JSON.stringify({ mcpServers: cursorServers }, null, 2) + '\n');
-
 const opencodeTemplatePath = path.join(repoRoot, 'opencode/opencode.template.json');
 const opencodeConfig = JSON.parse(fs.readFileSync(opencodeTemplatePath, 'utf8'));
 opencodeConfig.mcp = {};
@@ -101,6 +93,5 @@ for (const [name, server] of entries) {
 ensureDir(path.join(home, '.codex'));
 fs.writeFileSync(path.join(home, '.codex/config.toml'), codexTemplate.replace(marker, codexBlocks.join('\n\n')));
 
-console.log('install-mcp: synced ~/.cursor/mcp.json');
 console.log('install-mcp: synced ~/.config/opencode/opencode.json');
 console.log('install-mcp: synced ~/.codex/config.toml');

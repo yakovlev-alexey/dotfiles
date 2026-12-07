@@ -35,7 +35,3 @@ export PNPM_HOME="${PNPM_HOME:-$HOME/Library/pnpm}"
 [[ -d "$PNPM_HOME" ]] && path=("$PNPM_HOME" "${path[@]}")
 
 [[ -r "${DOTFILES_HOME:-$HOME/Repos/dotfiles}/shell/java.sh" ]] && source "${DOTFILES_HOME:-$HOME/Repos/dotfiles}/shell/java.sh"
-
-cursor() {
-  open -a "/Applications/Cursor.app" "$@"
-}

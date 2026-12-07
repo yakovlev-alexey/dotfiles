@@ -66,7 +66,6 @@
   "prisma.showPrismaDataPlatformNotification": false,
   "editor.formatOnSave": true,
   "editor.formatOnPaste": true,
-  "cursor.general.gitGraphIndexing": "enabled",
   "editor.fontFamily": "'Fira Code', Menlo, Monaco, 'Courier New', monospace",
   "editor.fontLigatures": false,
   "editor.fontWeight": "450",
@@ -88,6 +87,6 @@
   },
   "workbench.colorTheme": "Gruvbox Dark Medium",
   "vscode-yandex-arc.setArcEditorInTerminal": true,
-  "vscode-yandex-arc.setArcEditorCustomCommand": "/Applications/Cursor.app/Contents/Resources/app/bin/cursor --wait",
+  "vscode-yandex-arc.setArcEditorCustomCommand": "code --wait",
   "vscode-yandex-arc.enableAutoupdate": true,
 }

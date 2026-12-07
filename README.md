@@ -27,11 +27,11 @@ chsh -s "$(command -v zsh)"
 - nvm: auto-switch Node version from `.nvmrc` on `cd` (`shell/nvm-auto.zsh` / `shell/nvm-auto.sh`);
 - prompt: Starship with managed `~/.config/starship.toml`;
 - Git: shared `.gitconfig` plus generated `~/.gitconfig.local` from `scripts/personal`;
-- Codex/Cursor/OpenCode skills through the shared `~/.agents/skills` layer;
-- shared VS Code/Cursor `settings.json` and extension list from `config/editor/`;
+- Codex/OpenCode skills through the shared `~/.agents/skills` layer;
+- VS Code settings, macOS keybindings, and extension list from `config/editor/`;
 - MCP registry from `ai/mcp.json`, with generated client-specific configs;
-- agent instruction files are generated from `ai/instructions/*.md`: `AGENTS.md` for shared agent, Codex, and OpenCode directories, plus an always-on Cursor `.mdc` rule;
-- agent hooks are generated from `ai/hooks/policies/guards/*` into Cursor, Codex, Claude Code, and OpenCode native hook surfaces;
+- agent instruction files are generated from `ai/instructions/*.md`: `AGENTS.md` for shared agent, Codex, and OpenCode directories;
+- agent hooks are generated from `ai/hooks/policies/guards/*` into Codex, Claude Code, and OpenCode native hook surfaces;
 - Homebrew inventory for macOS, including `uv`, `podman`, `openjdk@17`, and desktop apps (Brave, Miro, OBS, Ollama, Podman Desktop, Telegram, Zoom);
 - WSL package bootstrap with Ubuntu/Debian analogs for the Homebrew inventory, plus `nvm`, LTS Node.js, `pnpm`, `uv`, and Starship;
 - Windows agent projection from WSL into the Windows user profile for generated instructions, skills, and local plugin metadata.
@@ -66,6 +66,12 @@ git submodule update --init --recursive
 ```
 
 `./install` installs repository git hooks and runs `./scripts/check-links` after a normal installation. `./install --check` runs both repository static checks and live symlink checks. Git hooks rerun the link check after pull/merge or branch checkout when managed link sources have changed.
+
+## VS Code
+
+The macOS profile binds `Cmd+I` to Chat: Open Chat (Agent Mode). If VS Code already has a user keybindings file, keep a copy and merge your bindings before replacing it with the managed link.
+
+Install the Arc integration from the [internal VS Code setup guide](https://docs.yandex-team.ru/devtools/intro/quick-start-guide#vscode-plugin-setup). It is distributed as a VSIX. The editor configuration uses `code --wait` for Arc. On WSL, normal VS Code Remote development uses the Windows VS Code client.
 
 ## Adding a New MCP
 
@@ -110,19 +116,18 @@ Then:
 ./scripts/install-skills
 test -f ~/.agents/skills/<skill-name>/SKILL.md
 test -L ~/.codex/skills/<skill-name>
-test -L ~/.cursor/skills/<skill-name>
 ./scripts/check
 ```
 
 ## Agent Instructions
 
-Agent instructions are not stored separately for each client. The canonical source is `ai/instructions/*.md`. The `./scripts/build-agents-md` script builds an inline `AGENTS.md` for `~/.agents/AGENTS.md`, `~/.codex/AGENTS.md`, and `~/.config/opencode/AGENTS.md`; Cursor receives the same content as an always-on rule at `~/.cursor/rules/dotfiles-agent-instructions.mdc`.
+Agent instructions are not stored separately for each client. The canonical source is `ai/instructions/*.md`. The `./scripts/build-agents-md` script builds an inline `AGENTS.md` for `~/.agents/AGENTS.md`, `~/.codex/AGENTS.md`, and `~/.config/opencode/AGENTS.md`.
 
 ## Agent Hooks
 
-Agent hooks are defined as vertical policy folders, for example `ai/hooks/policies/guards/<hook-id>/`. Each hook owns its manifest, handler script, and tests. Run `./scripts/install-agent-hooks` to render enabled hooks into native hook config for Cursor, Codex, Claude Code, and OpenCode.
+Agent hooks are defined as vertical policy folders, for example `ai/hooks/policies/guards/<hook-id>/`. Each hook owns its manifest, handler script, and tests. Run `./scripts/install-agent-hooks` to render enabled hooks into native hook config for Codex, Claude Code, and OpenCode.
 
-The `wide-search-guard` blocks broad `rg`/`grep`/`ugrep` searches in `$HOME` and Arcadia roots. In Cursor it also intercepts native `Grep`, `Glob`, and `SemanticSearch` tool calls via `preToolUse`. For an explicit broad inventory requested by the user, prefix the command with `AGENT_HOOK_ALLOW_WIDE_SEARCH=1`.
+The `wide-search-guard` blocks broad `rg`/`grep`/`ugrep` searches in `$HOME` and Arcadia roots. For an explicit broad inventory requested by the user, prefix the command with `AGENT_HOOK_ALLOW_WIDE_SEARCH=1`.
 
 ## Windows Agents From WSL
 
@@ -131,7 +136,6 @@ On WSL, `./install --profile wsl` also runs `bash ./scripts/install-windows-agen
 ```text
 C:\Users\<you>\.agents
 C:\Users\<you>\.codex
-C:\Users\<you>\.cursor
 C:\Users\<you>\.config\opencode
 ```
 

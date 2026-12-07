@@ -1,6 +1,6 @@
 ---
 name: agent-config-in-dotfiles
-description: Use only when changing global or live agent configuration managed by the dotfiles repo, including MCP servers, skills, plugins, global AGENTS.md/instructions, Codex/Cursor/OpenCode/Claude settings, approval rules, or files under ~/.agents, ~/.codex, ~/.cursor, ~/.config/opencode, or similar agent config directories. Do not use for ordinary project-local AGENTS.md files unless the user is changing this dotfiles-managed instruction layer.
+description: Use only when changing global or live agent configuration managed by the dotfiles repo, including MCP servers, skills, plugins, global AGENTS.md/instructions, Codex/OpenCode/Claude settings, approval rules, or files under ~/.agents, ~/.codex, ~/.config/opencode, or similar agent config directories. Do not use for ordinary project-local AGENTS.md files unless the user is changing this dotfiles-managed instruction layer.
 ---
 
 # Agent Config In Dotfiles
@@ -31,7 +31,7 @@ Use this skill for changes to:
 - Plugins, local plugin marketplaces, plugin manifests, or plugin installation scripts.
 - Dotfiles-managed or live global `AGENTS.md` files, instruction files, global agent rules, and prompt/instruction layers.
 - Do not use this skill for ordinary project-local `AGENTS.md` creation or edits unless the project is this dotfiles repo or the user explicitly wants to change global agent behavior.
-- Codex, Cursor, OpenCode, Claude, or similar agent client config.
+- Codex, OpenCode, Claude, or similar agent client config.
 - Approval rules, sandbox rules, automation config, or agent tool/runtime settings.
 
 ## Workflow
@@ -102,7 +102,6 @@ gh api repos/<owner>/<repo>/contents/skills/<skill-name>/SKILL.md --jq '.html_ur
 ./scripts/install-skills
 test -f ~/.agents/skills/<skill-name>/SKILL.md
 test -L ~/.codex/skills/<skill-name>
-test -L ~/.cursor/skills/<skill-name>
 ./scripts/check
 ```
 
