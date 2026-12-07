@@ -22,8 +22,16 @@ fi
 
 [[ -d "$HOME/.opencode/bin" ]] && export PATH="$HOME/.opencode/bin:$PATH"
 
-[[ -r "${DOTFILES_HOME:-$HOME/Repos/dotfiles}/shell/java.sh" ]] && source "${DOTFILES_HOME:-$HOME/Repos/dotfiles}/shell/java.sh"
+arc_worktree_bin="${ARCADIA_ROOT:-$HOME/arcadia}/ai/tools/arc_worktree/arc_wt"
+[[ -d "$arc_worktree_bin" ]] && path=("$arc_worktree_bin" "${path[@]}")
+unset arc_worktree_bin
 
-cursor() {
-  open -a "/Applications/Cursor.app" "$@"
-}
+if command -v pyenv >/dev/null 2>&1; then
+  export PYENV_ROOT="${PYENV_ROOT:-$HOME/.pyenv}"
+  eval "$(pyenv init - zsh)"
+fi
+
+export PNPM_HOME="${PNPM_HOME:-$HOME/Library/pnpm}"
+[[ -d "$PNPM_HOME" ]] && path=("$PNPM_HOME" "${path[@]}")
+
+[[ -r "${DOTFILES_HOME:-$HOME/Repos/dotfiles}/shell/java.sh" ]] && source "${DOTFILES_HOME:-$HOME/Repos/dotfiles}/shell/java.sh"

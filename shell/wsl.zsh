@@ -23,14 +23,3 @@ fi
 if ! command -v fd >/dev/null 2>&1 && command -v fdfind >/dev/null 2>&1; then
   alias fd='fdfind'
 fi
-
-cursor() {
-  if command -v cursor.exe >/dev/null 2>&1; then
-    cursor.exe "$@"
-  elif command -v cursor >/dev/null 2>&1; then
-    command cursor "$@"
-  else
-    echo "cursor is not installed" >&2
-    return 1
-  fi
-}

@@ -105,23 +105,6 @@ def emit_native(client: str, decision: Decision, hook_event_name: str = "PreTool
         print("{}")
         return 0
 
-    if client == "cursor":
-        if hook_event_name.lower() == "pretooluse":
-            print(
-                json.dumps(
-                    {
-                        "permission": "deny",
-                        "agent_message": decision.reason,
-                        "user_message": decision.reason,
-                    },
-                    separators=(",", ":"),
-                )
-            )
-            return 0
-
-        print(decision.reason, file=sys.stderr)
-        return 2
-
     if client in {"codex", "claude"}:
         print(
             json.dumps(
@@ -145,7 +128,7 @@ def run_cli(
     *,
     hook_id: str,
     decide_payload: Callable[[dict[str, Any]], Decision],
-    clients: tuple[str, ...] = ("cursor", "codex", "claude", "opencode"),
+    clients: tuple[str, ...] = ("codex", "claude", "opencode"),
     hook_event_name: str = "PreToolUse",
 ) -> int:
     parser = argparse.ArgumentParser()

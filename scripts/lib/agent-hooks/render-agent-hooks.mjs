@@ -3,7 +3,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { render as renderClaude } from './clients/claude.mjs';
 import { render as renderCodex } from './clients/codex.mjs';
-import { render as renderCursor } from './clients/cursor.mjs';
 import { render as renderOpenCode } from './clients/opencode.mjs';
 import { writeUpdates } from './common.mjs';
 
@@ -13,9 +12,8 @@ if (!repoRootArg) throw new Error('install-agent-hooks: missing repo root argume
 const repoRoot = path.resolve(repoRootArg);
 const mode = modeArg;
 const home = path.resolve(homeArg ?? process.env.DOTFILES_AGENT_HOOKS_HOME ?? os.homedir());
-const knownClients = new Set(['cursor', 'codex', 'claude', 'opencode']);
+const knownClients = new Set(['codex', 'claude', 'opencode']);
 const clientRenderers = {
-  cursor: renderCursor,
   codex: renderCodex,
   claude: renderClaude,
   opencode: renderOpenCode,

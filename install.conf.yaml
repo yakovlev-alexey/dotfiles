@@ -11,7 +11,6 @@
   - ~/.agents/plugins
   - ~/.codex
   - ~/.codex/skills
-  - ~/.cursor
   - ~/.claude
   - ~/.config/opencode
   - ~/.config/opencode/plugins

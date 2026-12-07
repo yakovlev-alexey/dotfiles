@@ -1,0 +1,6 @@
+[
+  {
+    "key": "cmd+i",
+    "command": "workbench.action.chat.openAgent"
+  }
+]
