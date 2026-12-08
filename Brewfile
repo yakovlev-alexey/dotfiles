@@ -1,5 +1,4 @@
 tap "yandex/arc", "https://arc.yandex.net/arcadia/homebrew-devtools"
-tap "hashicorp/tap"
 
 brew "bat"
 brew "bison"
@@ -38,7 +37,6 @@ brew "pyenv"
 brew "ripgrep"
 brew "sd"
 brew "starship"
-brew "hashicorp/tap/terraform"
 brew "ugrep"
 brew "uv"
 brew "yandex/arc/arc-launcher"

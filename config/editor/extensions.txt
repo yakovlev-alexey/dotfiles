@@ -45,7 +45,6 @@ stylelint.vscode-stylelint@2.2.1
 teticio.python-envy@0.1.10
 tomoki1207.pdf@1.2.2
 usernamehw.errorlens@3.26.0
-viknet.intelliboba@0.11.8
 vlkoti.vscode-sourcemaps-navigator@0.0.3
 vscjava.vscode-gradle@3.18.0
 vscjava.vscode-java-debug@0.59.0
