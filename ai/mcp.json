@@ -7,7 +7,7 @@
       "tool",
       "mcp",
       "connect",
-      "tracker_mcp"
+      "tracker"
     ],
     "clients": {
       "opencode": {
