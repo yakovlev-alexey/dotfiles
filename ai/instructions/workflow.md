@@ -22,8 +22,6 @@ Use `doc-coauthoring` when drafting a specification, proposal, or decision docum
 
 Before approval, a specification document can be a separate reviewable artifact in an appropriate destination. Carry the agreed specification into the working context; for repository work, include it in the task branch rather than committing it to the default branch to obtain approval.
 
-For repository work, inspect the existing code and configuration, prefer local patterns, and preserve the framework, toolchain, and conventions unless a migration is explicitly approved. Obtain approval for new dependencies, large refactors, exported API or documented endpoint changes, and migrations when not already covered by the request or agreed specification.
-
-When adding or moving UI elements, show a compact ASCII layout before implementation. Keep supporting refactors within the touched area and agreed scope; do not add unrelated improvements or change the overall stack or testing architecture without an explicit request.
+When adding or moving UI elements, show a compact ASCII layout before implementation. Follow the project's design system, typography, and visual references. Include UI text that helps users understand information, navigate, make decisions, or complete actions. Remove redundant explanations, decorative labels, and filler content while preserving accessibility and necessary feedback.
 
 For global or live agent configuration, use `agent-config-in-dotfiles` and change the dotfiles source before syncing generated files.
