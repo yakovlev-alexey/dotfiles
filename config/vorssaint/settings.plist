@@ -7,11 +7,11 @@
 		<key>clipboardHistoryEnabled</key>
 		<true/>
 		<key>commandBarShortcut</key>
-		<string>option:49</string>
+		<string>control:49</string>
 		<key>commandBarShortcutEnabled</key>
 		<true/>
 		<key>dockClickMinimize</key>
-		<true/>
+		<false/>
 		<key>dockPreviewEnabled</key>
 		<true/>
 		<key>featureAvailable.clipboardHistory</key>
@@ -57,7 +57,7 @@
 		<key>switcherEnabled</key>
 		<true/>
 		<key>switcherTakeOverSystemShortcuts</key>
-		<false/>
+		<true/>
 		<key>textSnippetsEnabled</key>
 		<true/>
 		<key>windowLayoutShortcutsEnabled</key>

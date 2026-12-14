@@ -69,7 +69,7 @@ git submodule update --init --recursive
 
 ## VS Code
 
-The macOS profile links `config/vorssaint/settings.plist` to `~/.config/vorssaint/settings.plist`. Vorssaint reads the managed feature settings and shortcuts at launch. Restart it after editing the file, and grant macOS permissions on each Mac as prompted. Merge any existing local settings file before linking.
+The macOS profile links `config/vorssaint/settings.plist` to `~/.config/vorssaint/settings.plist`. Vorssaint reads the managed feature settings and shortcuts at launch. Restart it after editing the file, and grant macOS permissions on each Mac as prompted. Merge any existing local settings file before linking. The profile assigns Control-Space to Command Bar and disables the two global Spotlight shortcuts. Spotlight indexing stays enabled.
 
 The macOS profile binds `Cmd+I` to Chat: Open Chat (Agent Mode). If VS Code already has a user keybindings file, keep a copy and merge your bindings before replacing it with the managed link.
 
