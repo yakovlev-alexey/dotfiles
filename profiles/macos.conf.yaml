@@ -12,3 +12,10 @@
     ~/Library/Application Support/Code/User/keybindings.json:
       path: config/editor/keybindings.json
       force: false
+
+    ~/.config/vorssaint/settings.plist:
+      path: config/vorssaint/settings.plist
+      force: false
+
+- shell:
+  - [bash ./scripts/configure-spotlight.sh, Disabling Spotlight shortcuts]
