@@ -54,6 +54,13 @@ conversationDetailMode = "STEPS_COMMANDS"
 followUpQueueMode = "queue"
 open-link-in-target-preference = "external-browser"
 
+[desktop.custom_file_handlers.codeedit]
+label = "CodeEdit"
+icon = "/Applications/CodeEdit.app/Contents/Resources/AppIconPre.icns"
+command = "/usr/bin/open"
+args = ["-b", "app.codeedit.CodeEdit"]
+input = "path"
+
 [features]
 hooks = true
 js_repl = false
