@@ -13,6 +13,7 @@ done < <(find scripts shell home githooks -type f -print; printf '%s\n' install)
 
 bash scripts/tests/check-links.sh
 zsh scripts/tests/install-skills.zsh
+zsh scripts/tests/install-plugins.zsh
 jq empty ai/skills.json
 jq empty ai/plugins/plugins.json
 jq empty ai/mcp.json

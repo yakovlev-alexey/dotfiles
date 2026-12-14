@@ -59,3 +59,10 @@ hooks = true
 js_repl = false
 
 # __MCP_SERVERS__
+
+[marketplaces.context-mode]
+source_type = "git"
+source = "https://github.com/mksglu/context-mode.git"
+
+[plugins."context-mode@context-mode"]
+enabled = true
