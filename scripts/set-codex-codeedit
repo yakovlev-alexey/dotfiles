@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Select CodeEdit for local projects while keeping existing per-project choices.
+set -euo pipefail
+
+home="${CODEX_HOME:-$HOME/.codex}"
+state="$home/.codex-global-state.sqlite"
+test -f "$state"
+grep -Fqx '[desktop.custom_file_handlers.codeedit]' "$home/config.toml"
+sqlite3 -bail "$state" <<'SQL'
+.timeout 3000
+INSERT INTO settings (scope, key, value)
+VALUES ('global', 'open-in-target-preferences', '{"global":"custom:codeedit"}')
+ON CONFLICT(scope, key) DO UPDATE SET
+  value = json_set(settings.value, '$.global', 'custom:codeedit');
+SQL
