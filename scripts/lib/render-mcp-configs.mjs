@@ -27,6 +27,7 @@ function expand(value) {
 
 function enabledFor(server, client) {
   if (!server.enabled) return false;
+  if (server.profiles && !server.profiles.includes(profile)) return false;
   const clientConfig = server.clients?.[client];
   return clientConfig?.enabled !== false;
 }

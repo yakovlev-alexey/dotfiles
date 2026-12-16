@@ -74,5 +74,21 @@
         "name": "wiki"
       }
     }
+  },
+  "nimbra": {
+    "enabled": true,
+    "profiles": [
+      "macos"
+    ],
+    "transport": "local",
+    "command": "/Applications/Nimbra.app/Contents/MacOS/nimbra-mcp",
+    "clients": {
+      "opencode": {
+        "enabled": false
+      },
+      "codex": {
+        "name": "nimbra"
+      }
+    }
   }
 }
