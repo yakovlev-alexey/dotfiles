@@ -2,9 +2,9 @@
 
 Work carefully with dirty worktrees. Do not revert user changes. If task changes require editing files with existing user edits, work with those edits.
 
-Read-only investigation can use the available checkout. Before changing repository files, use a separate task worktree by default: Git worktree for Git repositories, `arc-wt` for Arcadia. Reuse a suitable existing task worktree; otherwise create one from the agreed base. Preserve the source checkout and its unrelated changes.
+Read-only investigation can use the available checkout. Before changing repository files, use a separate task worktree by default: Git worktree for Git repositories, the native `arc wt` command for Arcadia. Reuse a suitable existing task worktree; otherwise create one from the agreed base. Preserve the source checkout and its unrelated changes.
 
-Use the `arc` skill for Arcadia VCS operations and `arc-wt` for its worktree lifecycle. Follow repository conventions for branches and PRs.
+Use the `arc` skill for Arcadia VCS operations and the `arc-wt` skill for the `arc wt` worktree lifecycle. Follow repository conventions for branches and PRs.
 
 An implementation request for repository changes authorizes a task branch, task-scoped commits, pushing that branch, and creating or updating a draft PR by default. Publish only the requested changes and their approved prerequisites. Inspect the diff against the target branch before pushing; exclude unrelated commits as well as unrelated working-tree changes. Read-only research and consultation do not require a PR.
 
